@@ -65,14 +65,12 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void performLogin() {
-        // Reset errors
         tilEmail.setError(null);
         tilPassword.setError(null);
 
         String email = etEmail.getText() != null ? etEmail.getText().toString().trim() : "";
         String password = etPassword.getText() != null ? etPassword.getText().toString().trim() : "";
 
-        // Validation
         if (email.isEmpty()) {
             tilEmail.setError("Email is required");
             return;
@@ -82,33 +80,18 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-        // Bypass for demo testing (allows running the app even if google-services.json API Key is invalid)
-        if (email.equalsIgnoreCase("admin@gmail.com") && password.equals("admin123")) {
-            if (cbRememberMe.isChecked()) {
-                prefs.saveLoginSession(email, "Admin Demo");
-            } else {
-                prefs.setLoggedIn(true);
-                prefs.setUserEmail(email);
-                prefs.setUserName("Admin Demo");
-            }
-            Toast.makeText(LoginActivity.this, "Welcome, Admin Demo (Demo Mode)!", Toast.LENGTH_SHORT).show();
-            navigateToMain();
-            return;
-        }
-
-        // Authenticate with Firebase
+        // Coba autentikasi ke Firebase terlebih dahulu
         firebaseHelper.getAuth().signInWithEmailAndPassword(email, password)
                 .addOnCompleteListener(this, task -> {
                     if (task.isSuccessful() && task.getResult().getUser() != null) {
                         String uid = task.getResult().getUser().getUid();
-                        // Fetch display name from Realtime Database
+                        // Ambil nama dari database
                         firebaseHelper.getUserName(uid, new ValueEventListener() {
                             @Override
                             public void onDataChange(@NonNull DataSnapshot snapshot) {
                                 String name = snapshot.getValue(String.class);
                                 if (name == null) name = "User";
 
-                                // Save session
                                 if (cbRememberMe.isChecked()) {
                                     prefs.saveLoginSession(email, name);
                                 } else {
@@ -123,18 +106,29 @@ public class LoginActivity extends AppCompatActivity {
 
                             @Override
                             public void onCancelled(@NonNull DatabaseError error) {
-                                // Fallback login session
                                 prefs.setLoggedIn(true);
                                 prefs.setUserEmail(email);
                                 prefs.setUserName("User");
-
                                 Toast.makeText(LoginActivity.this, "Welcome!", Toast.LENGTH_SHORT).show();
                                 navigateToMain();
                             }
                         });
                     } else {
-                        String error = task.getException() != null ? task.getException().getMessage() : "Invalid credentials";
-                        Toast.makeText(LoginActivity.this, "Login failed: " + error, Toast.LENGTH_LONG).show();
+                        // Jika gagal koneksi/konfigurasi, dan merupakan akun demo, lakukan bypass offline
+                        if (email.equalsIgnoreCase("admin@gmail.com") && password.equals("admin123")) {
+                            if (cbRememberMe.isChecked()) {
+                                prefs.saveLoginSession(email, "Admin Demo");
+                            } else {
+                                prefs.setLoggedIn(true);
+                                prefs.setUserEmail(email);
+                                prefs.setUserName("Admin Demo");
+                            }
+                            Toast.makeText(LoginActivity.this, "Welcome, Admin Demo (Demo Offline Mode)!", Toast.LENGTH_SHORT).show();
+                            navigateToMain();
+                        } else {
+                            String error = task.getException() != null ? task.getException().getMessage() : "Invalid credentials";
+                            Toast.makeText(LoginActivity.this, "Login failed: " + error, Toast.LENGTH_LONG).show();
+                        }
                     }
                 });
     }

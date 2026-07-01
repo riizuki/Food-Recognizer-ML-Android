@@ -128,7 +128,8 @@ public class ResultPresenter implements ResultContract.Presenter {
                     if (task.isSuccessful()) {
                         view.showMessage("Saved to history!");
                     } else {
-                        view.showMessage("Failed to save to history");
+                        String error = task.getException() != null ? task.getException().getMessage() : "Unknown error";
+                        view.showMessage("Failed to save to history: " + error);
                     }
                 });
     }
@@ -165,7 +166,8 @@ public class ResultPresenter implements ResultContract.Presenter {
                                 if (task.isSuccessful()) {
                                     view.showMessage("Added to favorites!");
                                 } else {
-                                    view.showMessage("Failed to add to favorites");
+                                    String error = task.getException() != null ? task.getException().getMessage() : "Unknown error";
+                                    view.showMessage("Failed to add to favorites: " + error);
                                 }
                             });
                 }

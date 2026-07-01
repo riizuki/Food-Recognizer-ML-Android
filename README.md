@@ -1,8 +1,8 @@
 # Food-Recognizer-ML-Android
 
-Aplikasi Android (Java) untuk memindai makanan, menganalisis kandungan gizi secara otomatis menggunakan AI, menampilkan resep masakan, dan mencari lokasi restoran terdekat.
+Aplikasi Android (Java) untuk memindai makanan, menganalisis kandungan gizi secara otomatis menggunakan AI, dan menampilkan resep masakan.
 
-Dibuat dengan arsitektur MVP (Model-View-Presenter) dan Material Design 3 yang modern dan responsif.
+Dibuat dengan arsitektur MVP (Model-View-Presenter) dan Material Design 3.
 
 ---
 
@@ -17,24 +17,14 @@ Dibuat dengan arsitektur MVP (Model-View-Presenter) dan Material Design 3 yang m
    - Estimasi nutrisi (kalori, karbohidrat, lemak, protein, serat) melalui Google Gemini AI (model `gemini-1.5-flash`).
    - Tersedia fallback database lokal jika API tidak tersedia.
 
-3. **Peta Restoran Terdekat (OpenStreetMap + GPS)**
-   - Menggunakan OSMDroid (gratis, tanpa butuh Google Maps API Key).
-   - Lokasi pengguna dideteksi menggunakan Fused Location Provider.
-   - Daftar restoran diurutkan berdasarkan jarak terdekat (rumus Haversine).
-
-4. **Rekomendasi Makanan Berdasarkan Cuaca**
+3. **Rekomendasi Makanan Berdasarkan Cuaca**
    - Menggunakan OpenWeatherMap API dan sensor suhu perangkat.
    - Memberikan rekomendasi menu sesuai kondisi cuaca sekitar.
 
-5. **Autentikasi & Penyimpanan Cloud (Firebase)**
+4. **Autentikasi & Penyimpanan Cloud (Firebase)**
    - **Firebase Authentication**: Pengguna dapat mendaftar dan masuk secara aman menggunakan Email & Password.
    - **Firebase Realtime Database**: Menyimpan riwayat scan makanan dan daftar menu favorit secara realtime di cloud.
    - **Disk Persistence (Offline Support)**: Data tetap dapat diakses dan disimpan meskipun perangkat sedang offline, dan akan disinkronisasikan otomatis ketika internet kembali aktif.
-
-6. **Desain UI Modern**
-   - Menggunakan flat design modern, navigasi tab pemindai baru dengan kartu interaktif untuk Kamera dan Galeri.
-   - Halaman cuaca dengan visualisasi metrik (kelembaban, kecepatan angin, kondisi).
-   - Desain halaman Profil yang bersih tanpa konfigurasi API Key dan Switch Notifikasi yang tidak diperlukan.
 
 ---
 
@@ -131,7 +121,6 @@ app/src/main/java/com/foodrecognizer/app/
 | Google Gemini AI      | Analisis kandungan gizi                     |
 | OpenWeatherMap API    | Data cuaca untuk rekomendasi makanan        |
 | TheMealDB API         | Data resep dan kategori makanan             |
-| OSMDroid              | Peta restoran terdekat (OpenStreetMap)      |
 | Firebase Auth         | Autentikasi Pengguna                        |
 | Firebase Realtime DB  | Penyimpanan cloud & riwayat offline         |
 | SharedPreferences     | Penyimpanan pengaturan aplikasi             |

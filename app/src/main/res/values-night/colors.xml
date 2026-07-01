@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ============ DARK MODE COLOR PALETTE ============ -->
+
+    <!-- Primary (Button / Highlight) -->
+    <color name="primary">#FFFF8906</color>
+    <color name="primary_dark">#FF0F0E17</color>
+    <color name="primary_light">#FFF25F4C</color>
+    <color name="on_primary">#FFFFFFFF</color>
+    <color name="on_primary_container">#FFFFFFFF</color>
+    <color name="primary_container">#FFF25F4C</color>
+
+    <!-- Secondary -->
+    <color name="secondary">#FFF25F4C</color>
+    <color name="secondary_container">#FF2A2438</color>
+    <color name="on_secondary">#FFFFFFFF</color>
+    <color name="on_secondary_container">#FFFFFFFF</color>
+
+    <!-- Tertiary -->
+    <color name="tertiary">#FFE53170</color>
+    <color name="tertiary_container">#FF4D1E30</color>
+    <color name="on_tertiary">#FFFFFFFF</color>
+
+    <!-- Background & Surface -->
+    <color name="background">#FF0F0E17</color>
+    <color name="surface">#FF0F0E17</color>
+    <color name="surface_variant">#FF2A2438</color>
+    <color name="on_background">#FFFFFFFF</color>
+    <color name="on_surface">#FFFFFFFF</color>
+    <color name="on_surface_variant">#FFA7A9BE</color>
+    <color name="outline">#FFA7A9BE</color>
+
+    <!-- Error Colors -->
+    <color name="error">#FFE53170</color>
+    <color name="on_error">#FFFFFFFF</color>
+    <color name="error_container">#FF4D1E30</color>
+
+    <!-- Gradient Colors (Splash) -->
+    <color name="gradient_start">#FF0F0E17</color>
+    <color name="gradient_center">#FFF25F4C</color>
+    <color name="gradient_end">#FFE53170</color>
+
+    <!-- Status Colors -->
+    <color name="success">#FF4CAF50</color>
+    <color name="warning">#FFFFC107</color>
+    <color name="info">#FFFF8906</color>
+
+    <!-- Card Colors -->
+    <color name="card_background">#FF161520</color>
+    <color name="card_stroke">#FF2A2438</color>
+
+    <!-- Splash -->
+    <color name="splash_bg">#FF0F0E17</color>
+
+    <!-- Confidence Score Colors -->
+    <color name="confidence_high">#FF4CAF50</color>
+    <color name="confidence_medium">#FFFFC107</color>
+    <color name="confidence_low">#FFE53170</color>
+
+    <!-- Misc -->
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+    <color name="divider">#1FA7A9BE</color>
+    <color name="transparent">#00000000</color>
+
+    <!-- Text Colors (Dark Mode) -->
+    <color name="text_headline">#FFFFFFFF</color>
+    <color name="text_paragraph">#FFA7A9BE</color>
+    <color name="text_button">#FFFFFFFF</color>
+    <color name="text_highlight">#FFFF8906</color>
+    <color name="stroke_color">#FF000000</color>
+</resources>

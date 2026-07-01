@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark Theme (Night mode) -->
+    <style name="Theme.FoodRecognizer" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#FFD0BCFF</item>
+        <item name="colorPrimaryDark">#FF4F378B</item>
+        <item name="colorPrimaryContainer">#FF4F378B</item>
+        <item name="colorOnPrimary">#FF381E72</item>
+        <item name="colorOnPrimaryContainer">#FFEADDFF</item>
+        <item name="colorSecondary">#FFCCC2DC</item>
+        <item name="colorSecondaryContainer">#FF4A4458</item>
+        <item name="colorOnSecondary">#FF332D41</item>
+        <item name="colorOnSecondaryContainer">#FFE8DEF8</item>
+        <item name="colorTertiary">#FFEFB8C8</item>
+        <item name="colorTertiaryContainer">#FF633B48</item>
+        <item name="colorOnTertiary">#FF492532</item>
+        <item name="colorError">#FFF2B8B5</item>
+        <item name="colorOnError">#FF601410</item>
+        <item name="colorErrorContainer">#FF8C1D18</item>
+        <item name="android:colorBackground">#FF1C1B1F</item>
+        <item name="colorSurface">#FF1C1B1F</item>
+        <item name="colorSurfaceVariant">#FF49454F</item>
+        <item name="colorOnSurface">#FFE6E1E5</item>
+        <item name="colorOnSurfaceVariant">#FFCAC4D0</item>
+        <item name="colorOutline">#FF938F99</item>
+        <item name="android:statusBarColor">#FF1C1B1F</item>
+        <item name="android:navigationBarColor">#FF1C1B1F</item>
+    </style>
+</resources>

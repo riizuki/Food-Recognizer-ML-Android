@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ============ LIGHT MODE COLOR PALETTE ============ -->
+
+    <!-- Primary (Button / Highlight) -->
+    <color name="primary">#FF3DA9FC</color>
+    <color name="primary_dark">#FF094067</color>
+    <color name="primary_light">#FF90B4CE</color>
+    <color name="on_primary">#FFFFFFFE</color>
+    <color name="on_primary_container">#FF094067</color>
+    <color name="primary_container">#FF90B4CE</color>
+
+    <!-- Secondary -->
+    <color name="secondary">#FF90B4CE</color>
+    <color name="secondary_container">#FFE8F1F8</color>
+    <color name="on_secondary">#FFFFFFFE</color>
+    <color name="on_secondary_container">#FF094067</color>
+
+    <!-- Tertiary -->
+    <color name="tertiary">#FFEF4565</color>
+    <color name="tertiary_container">#FFFCE4EC</color>
+    <color name="on_tertiary">#FFFFFFFE</color>
+
+    <!-- Background & Surface -->
+    <color name="background">#FFFFFFFE</color>
+    <color name="surface">#FFFFFFFE</color>
+    <color name="surface_variant">#FFF0F4F8</color>
+    <color name="on_background">#FF094067</color>
+    <color name="on_surface">#FF094067</color>
+    <color name="on_surface_variant">#FF5F6C7B</color>
+    <color name="outline">#FF90B4CE</color>
+
+    <!-- Error Colors -->
+    <color name="error">#FFEF4565</color>
+    <color name="on_error">#FFFFFFFE</color>
+    <color name="error_container">#FFFCE4EC</color>
+
+    <!-- Gradient Colors (Splash) -->
+    <color name="gradient_start">#FF094067</color>
+    <color name="gradient_center">#FF3DA9FC</color>
+    <color name="gradient_end">#FF90B4CE</color>
+
+    <!-- Status Colors -->
+    <color name="success">#FF4CAF50</color>
+    <color name="warning">#FFFFC107</color>
+    <color name="info">#FF3DA9FC</color>
+
+    <!-- Card Colors -->
+    <color name="card_background">#FFFFFFFE</color>
+    <color name="card_stroke">#FFE0E8EF</color>
+
+    <!-- Splash -->
+    <color name="splash_bg">#FF094067</color>
+
+    <!-- Confidence Score Colors -->
+    <color name="confidence_high">#FF4CAF50</color>
+    <color name="confidence_medium">#FFFFC107</color>
+    <color name="confidence_low">#FFEF4565</color>
+
+    <!-- Misc -->
+    <color name="white">#FFFFFFFE</color>
+    <color name="black">#FF000000</color>
+    <color name="divider">#1F094067</color>
+    <color name="transparent">#00000000</color>
+
+    <!-- Text Colors (Light Mode) -->
+    <color name="text_headline">#FF094067</color>
+    <color name="text_paragraph">#FF5F6C7B</color>
+    <color name="text_button">#FFFFFFFE</color>
+    <color name="text_highlight">#FF3DA9FC</color>
+    <color name="stroke_color">#FF094067</color>
+</resources>

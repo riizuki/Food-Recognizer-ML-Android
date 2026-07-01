@@ -123,15 +123,8 @@ public class ResultPresenter implements ResultContract.Presenter {
                 imagePath
         );
 
-        firebaseHelper.saveHistory(history)
-                .addOnCompleteListener(task -> {
-                    if (task.isSuccessful()) {
-                        view.showMessage("Saved to history!");
-                    } else {
-                        String error = task.getException() != null ? task.getException().getMessage() : "Unknown error";
-                        view.showMessage("Failed to save to history: " + error);
-                    }
-                });
+        firebaseHelper.saveHistory(history);
+        view.showMessage("Berhasil disimpan ke riwayat!");
     }
 
     @Override
@@ -159,17 +152,10 @@ public class ResultPresenter implements ResultContract.Presenter {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 if (snapshot.exists()) {
-                    view.showMessage("Already in favorites");
+                    view.showMessage("Sudah ada di favorit");
                 } else {
-                    firebaseHelper.addFavorite(currentResult.getLabel(), finalImageUrl, finalRecipe)
-                            .addOnCompleteListener(task -> {
-                                if (task.isSuccessful()) {
-                                    view.showMessage("Added to favorites!");
-                                } else {
-                                    String error = task.getException() != null ? task.getException().getMessage() : "Unknown error";
-                                    view.showMessage("Failed to add to favorites: " + error);
-                                }
-                            });
+                    firebaseHelper.addFavorite(currentResult.getLabel(), finalImageUrl, finalRecipe);
+                    view.showMessage("Berhasil ditambahkan ke favorit!");
                 }
             }
 

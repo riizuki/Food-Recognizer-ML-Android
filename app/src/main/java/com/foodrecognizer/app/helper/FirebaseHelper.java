@@ -28,11 +28,7 @@ public class FirebaseHelper {
 
     private FirebaseHelper() {
         this.auth = FirebaseAuth.getInstance();
-        
-        // Menggunakan URL database default proyek Firebase Anda.
-        // Jika database Anda berada di Singapura, URL regional ini akan digunakan.
-        String dbUrl = "https://food-recognition-e29a3-default-rtdb.asia-southeast1.firebasedatabase.app";
-        this.database = FirebaseDatabase.getInstance(dbUrl);
+        this.database = FirebaseDatabase.getInstance();
         
         try {
             // Mengaktifkan penyimpanan lokal (offline capability)

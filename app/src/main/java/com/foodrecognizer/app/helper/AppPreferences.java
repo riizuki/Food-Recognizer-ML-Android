@@ -124,7 +124,7 @@ public class AppPreferences {
     }
 
     public String getGeminiApiKey() {
-        return prefs.getString(KEY_GEMINI_API_KEY, BuildConfig.GEMINI_API_KEY);
+        return BuildConfig.GEMINI_API_KEY;
     }
 
     public void setWeatherApiKey(String apiKey) {
@@ -133,6 +133,6 @@ public class AppPreferences {
     }
 
     public String getWeatherApiKey() {
-        return prefs.getString(KEY_WEATHER_API_KEY, BuildConfig.WEATHER_API_KEY);
+        return BuildConfig.WEATHER_API_KEY;
     }
 }

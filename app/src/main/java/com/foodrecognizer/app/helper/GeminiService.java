@@ -20,8 +20,8 @@ import okhttp3.Response;
  */
 public class GeminiService {
 
-    // Updated to use gemini-1.5-flash which is the standard model for the course submission
-    private static final String BASE_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent";
+    // Updated to use gemini-2.5-flash which is supported by the user's API Key
+    private static final String BASE_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
     private static final MediaType JSON = MediaType.get("application/json; charset=utf-8");
 
     private final OkHttpClient client;
@@ -55,7 +55,7 @@ public class GeminiService {
                     + "\"generationConfig\": {"
                     + "  \"responseMimeType\": \"application/json\","
                     + "  \"temperature\": 0.1,"
-                    + "  \"maxOutputTokens\": 200"
+                    + "  \"maxOutputTokens\": 1000"
                     + "}"
                     + "}";
 

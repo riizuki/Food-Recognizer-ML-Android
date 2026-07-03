@@ -14,8 +14,8 @@ Dibuat dengan arsitektur MVP (Model-View-Presenter) dan Material Design 3.
    - Memiliki ambang batas confidence score sebesar 50% untuk memastikan hasil prediksi akurat.
 
 2. **Analisis Gizi Otomatis (Gemini AI)**
-   - Estimasi nutrisi (kalori, karbohidrat, lemak, protein, serat) melalui Google Gemini AI (model `gemini-1.5-flash`).
-   - Tersedia fallback database lokal jika API tidak tersedia.
+   - Estimasi nutrisi (kalori, karbohidrat, lemak, protein, serat) melalui Google Gemini AI (model `gemini-2.5-flash`).
+   - Tersedia fallback placeholder informatif jika API mengalami kegagalan.
 
 3. **Rekomendasi Makanan Berdasarkan Cuaca**
    - Menggunakan OpenWeatherMap API dan sensor suhu perangkat.

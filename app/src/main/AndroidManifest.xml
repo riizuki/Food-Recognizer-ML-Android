@@ -82,6 +82,12 @@
             android:exported="false"
             android:parentActivityName=".view.MainActivity" />
 
+        <!-- Meal Detail Activity -->
+        <activity
+            android:name=".view.MealDetailActivity"
+            android:exported="false"
+            android:parentActivityName=".view.CategoryMealsActivity" />
+
         <!-- Favorites Activity -->
         <activity
             android:name=".view.FavoritesActivity"

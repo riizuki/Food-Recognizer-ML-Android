@@ -1,5 +1,6 @@
 package com.foodrecognizer.app.view;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -8,7 +9,6 @@ import android.widget.GridView;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.foodrecognizer.app.R;
@@ -24,7 +24,7 @@ import java.util.List;
 
 /**
  * CategoryMealsActivity - Displays meals under a chosen category.
- * Fetches meals and shows recipes when a meal is clicked.
+ * Fetches meals and opens MealDetailActivity when a meal is clicked.
  */
 public class CategoryMealsActivity extends AppCompatActivity {
 
@@ -58,10 +58,12 @@ public class CategoryMealsActivity extends AppCompatActivity {
         adapter = new MealAdapter(this, new ArrayList<>());
         gvMeals.setAdapter(adapter);
 
-        // Click on single meal to fetch and show recipe
+        // Klik makanan untuk membuka halaman detail resep (bukan popup)
         adapter.setOnMealClickListener(meal -> {
-            Toast.makeText(this, "Memuat resep " + meal.getName() + "...", Toast.LENGTH_SHORT).show();
-            fetchAndShowRecipe(meal);
+            Intent intent = new Intent(this, MealDetailActivity.class);
+            intent.putExtra(MealDetailActivity.EXTRA_MEAL_NAME, meal.getName());
+            intent.putExtra(MealDetailActivity.EXTRA_MEAL_THUMB, meal.getThumbUrl());
+            startActivity(intent);
         });
 
         // Load category meals
@@ -105,48 +107,5 @@ public class CategoryMealsActivity extends AppCompatActivity {
             }
         }).start();
     }
-
-    private void fetchAndShowRecipe(Meal meal) {
-        new Thread(() -> {
-            try {
-                JsonObject detail = mealApiService.searchMeal(meal.getName());
-                if (detail != null) {
-                    List<String> ingredients = MealApiService.extractIngredients(detail);
-                    String instructions = detail.has("strInstructions") ? detail.get("strInstructions").getAsString() : "Instruksi tidak tersedia.";
-                    String youtubeUrl = MealApiService.getYoutubeUrl(detail);
-
-                    new Handler(Looper.getMainLooper()).post(() -> {
-                        showRecipeDialog(meal.getName(), ingredients, instructions, youtubeUrl);
-                    });
-                } else {
-                    new Handler(Looper.getMainLooper()).post(() -> {
-                        Toast.makeText(this, "Detail resep tidak ditemukan.", Toast.LENGTH_SHORT).show();
-                    });
-                }
-            } catch (Exception e) {
-                e.printStackTrace();
-                new Handler(Looper.getMainLooper()).post(() -> {
-                    Toast.makeText(this, "Gagal memuat resep.", Toast.LENGTH_SHORT).show();
-                });
-            }
-        }).start();
-    }
-
-    private void showRecipeDialog(String mealName, List<String> ingredients, String instructions, String youtubeUrl) {
-        StringBuilder sb = new StringBuilder();
-        sb.append("✍️ BAHAN-BAHAN:\n");
-        for (String ing : ingredients) {
-            sb.append(ing).append("\n");
-        }
-        sb.append("\n🧑‍🍳 CARA MEMBUAT:\n").append(instructions);
-        if (youtubeUrl != null && !youtubeUrl.isEmpty()) {
-            sb.append("\n\n🎥 VIDEO TUTORIAL:\n").append(youtubeUrl);
-        }
-
-        new AlertDialog.Builder(this)
-                .setTitle(mealName)
-                .setMessage(sb.toString())
-                .setPositiveButton("Tutup", null)
-                .show();
-    }
 }
+

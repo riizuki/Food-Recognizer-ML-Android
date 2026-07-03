@@ -26,33 +26,6 @@ public class GeminiService {
 
     private final OkHttpClient client;
 
-    // Offline fallback nutrition database (used if API quota is exhausted)
-    private static final Map<String, String[]> NUTRITION_DB = new HashMap<>();
-
-    static {
-        // Format: { calories, carbs, fat, fiber, protein }
-        NUTRITION_DB.put("sushi",            new String[]{"150 kcal", "28 g", "1 g", "0.5 g", "7 g"});
-        NUTRITION_DB.put("beef bourguignon", new String[]{"350 kcal", "12 g", "20 g", "2 g", "28 g"});
-        NUTRITION_DB.put("pizza",            new String[]{"266 kcal", "33 g", "10 g", "2 g", "11 g"});
-        NUTRITION_DB.put("burger",           new String[]{"295 kcal", "24 g", "14 g", "1 g", "17 g"});
-        NUTRITION_DB.put("fried rice",       new String[]{"238 kcal", "40 g", "5 g", "1 g", "7 g"});
-        NUTRITION_DB.put("nasi goreng",      new String[]{"238 kcal", "40 g", "5 g", "1 g", "7 g"});
-        NUTRITION_DB.put("pasta",            new String[]{"220 kcal", "43 g", "1 g", "2 g", "8 g"});
-        NUTRITION_DB.put("steak",            new String[]{"271 kcal", "0 g", "19 g", "0 g", "26 g"});
-        NUTRITION_DB.put("ramen",            new String[]{"436 kcal", "54 g", "14 g", "2 g", "21 g"});
-        NUTRITION_DB.put("salad",            new String[]{"20 kcal", "4 g", "0.3 g", "2 g", "1 g"});
-        NUTRITION_DB.put("ice cream",        new String[]{"207 kcal", "24 g", "11 g", "0.5 g", "3.5 g"});
-        NUTRITION_DB.put("soup",             new String[]{"80 kcal", "8 g", "3 g", "1 g", "5 g"});
-        NUTRITION_DB.put("fried chicken",    new String[]{"320 kcal", "11 g", "21 g", "0.5 g", "22 g"});
-        NUTRITION_DB.put("ayam goreng",      new String[]{"320 kcal", "11 g", "21 g", "0.5 g", "22 g"});
-        NUTRITION_DB.put("cake",             new String[]{"257 kcal", "36 g", "12 g", "1 g", "3 g"});
-        NUTRITION_DB.put("sandwich",         new String[]{"250 kcal", "30 g", "10 g", "2 g", "13 g"});
-        NUTRITION_DB.put("tacos",            new String[]{"226 kcal", "20 g", "13 g", "3 g", "9 g"});
-        NUTRITION_DB.put("donut",            new String[]{"452 kcal", "51 g", "25 g", "1 g", "5 g"});
-        NUTRITION_DB.put("pancakes",         new String[]{"227 kcal", "28 g", "10 g", "1 g", "6 g"});
-        NUTRITION_DB.put("waffles",          new String[]{"218 kcal", "25 g", "11 g", "1 g", "6 g"});
-    }
-
     public GeminiService() {
         client = new OkHttpClient.Builder()
                 .connectTimeout(30, java.util.concurrent.TimeUnit.SECONDS)
@@ -62,12 +35,9 @@ public class GeminiService {
 
     /**
      * Get nutrition info for a food using Gemini AI.
-     * Falls back to local database if API is unavailable.
+     * Returns a placeholder if the API call is unavailable or fails.
      */
     public NutritionInfo getNutritionInfo(String foodName, String apiKey) throws IOException {
-        // Try local database first (fast, offline, always available)
-        NutritionInfo localInfo = getFromLocalDB(foodName);
-
         // Try Gemini API
         try {
             String systemInstruction = "Kamu adalah asisten gizi yang mengidentifikasi kandungan gizi makanan. "
@@ -100,54 +70,31 @@ public class GeminiService {
 
                 if (response.isSuccessful()) {
                     NutritionInfo apiResult = parseNutritionResponse(responseStr);
-                    // Return API result if valid, otherwise use local DB
                     if (apiResult != null && !apiResult.getCalories().equals("N/A")) {
                         return apiResult;
                     }
                 } else {
-                    android.util.Log.w("GeminiAPI", "API failed code=" + response.code() + " → using local DB");
+                    android.util.Log.w("GeminiAPI", "API failed code=" + response.code());
                 }
             }
         } catch (Exception e) {
-            android.util.Log.e("GeminiAPI", "Exception: " + e.getMessage() + " → using local DB");
+            android.util.Log.e("GeminiAPI", "Exception: " + e.getMessage());
         }
 
-        // Return local DB data if API failed
-        return localInfo;
+        // Return placeholder values if API fails
+        return getPlaceholderInfo();
     }
 
     /**
-     * Look up nutrition from local offline database.
+     * Get placeholder values when API call fails
      */
-    private NutritionInfo getFromLocalDB(String foodName) {
-        String key = foodName.toLowerCase().trim();
-        // Try exact match
-        if (NUTRITION_DB.containsKey(key)) {
-            return buildFromArray(NUTRITION_DB.get(key));
-        }
-        // Try partial match
-        for (Map.Entry<String, String[]> entry : NUTRITION_DB.entrySet()) {
-            if (key.contains(entry.getKey()) || entry.getKey().contains(key)) {
-                return buildFromArray(entry.getValue());
-            }
-        }
-        // Generic fallback
+    private NutritionInfo getPlaceholderInfo() {
         NutritionInfo info = new NutritionInfo();
-        info.setCalories("~250 kcal");
-        info.setCarbs("~30 g");
-        info.setFat("~10 g");
-        info.setFiber("~2 g");
-        info.setProtein("~10 g");
-        return info;
-    }
-
-    private NutritionInfo buildFromArray(String[] data) {
-        NutritionInfo info = new NutritionInfo();
-        info.setCalories(data[0]);
-        info.setCarbs(data[1]);
-        info.setFat(data[2]);
-        info.setFiber(data[3]);
-        info.setProtein(data[4]);
+        info.setCalories("Gagal Memuat");
+        info.setCarbs("-");
+        info.setFat("-");
+        info.setFiber("-");
+        info.setProtein("-");
         return info;
     }
 

@@ -38,6 +38,7 @@ public class GeminiService {
      * Returns a placeholder if the API call is unavailable or fails.
      */
     public NutritionInfo getNutritionInfo(String foodName, String apiKey) throws IOException {
+        android.util.Log.d("GeminiAPI", "Incoming API Key: " + (apiKey != null ? apiKey.substring(0, Math.min(5, apiKey.length())) + "..." : "null") + " (Length: " + (apiKey != null ? apiKey.length() : 0) + ")");
         // Try Gemini API
         try {
             String systemInstruction = "Kamu adalah asisten gizi yang mengidentifikasi kandungan gizi makanan. "

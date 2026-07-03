@@ -56,7 +56,7 @@ public class ResultPresenter implements ResultContract.Presenter {
         new Thread(() -> {
             Handler mainHandler = new Handler(Looper.getMainLooper());
             try {
-                // Step 1: Initialize classifier and classify image
+                // Step 1: Inisialisasi klasifikasi gambar lokal
                 classifier.initialize(context);
 
                 Bitmap bitmap = BitmapFactory.decodeFile(imagePath);
@@ -67,39 +67,55 @@ public class ResultPresenter implements ResultContract.Presenter {
 
                 currentResult = classifier.classify(bitmap);
 
-                mainHandler.post(() -> {
-                    view.showPrediction(currentResult);
-                });
-
-                // If confidence is below threshold, skip recipe and nutrition lookup
+                // Jika skor akurasi di bawah 50%, langsung tampilkan dan hentikan pencarian lebih lanjut
                 if (currentResult.getScore() < 0.50) {
-                    mainHandler.post(() -> view.hideLoading());
+                    mainHandler.post(() -> {
+                        view.showPrediction(currentResult);
+                        view.hideLoading();
+                    });
                     return;
                 }
 
-                // Step 2: Search for recipe on MealDB (parallel)
+                // Step 2: Cari resep di MealDB secara sinkron di background thread
+                JsonObject mealData = null;
                 try {
-                    currentMealData = mealApiService.searchMeal(currentResult.getLabel());
-                    if (currentMealData != null) {
-                        mainHandler.post(() -> view.showRecipe(currentMealData));
-                    }
+                    mealData = mealApiService.searchMeal(currentResult.getLabel());
                 } catch (Exception e) {
-                    // Recipe fetch failed silently
+                    // Gagal memuat resep secara diam-diam
                 }
 
-                // Step 3: Get nutrition info from Gemini (optional)
+                // Step 3: Dapatkan estimasi gizi dari Gemini secara sinkron di background thread
                 String geminiKey = prefs.getGeminiApiKey();
+                NutritionInfo nutrition = null;
                 if (geminiKey != null && !geminiKey.isEmpty()) {
                     try {
-                        NutritionInfo nutrition = geminiService.getNutritionInfo(
-                                currentResult.getLabel(), geminiKey);
-                        mainHandler.post(() -> view.showNutrition(nutrition));
+                        nutrition = geminiService.getNutritionInfo(currentResult.getLabel(), geminiKey);
                     } catch (Exception e) {
-                        // Nutrition fetch failed silently
+                        // Gagal memuat gizi secara diam-diam
                     }
                 }
 
-                mainHandler.post(() -> view.hideLoading());
+                // Tampilkan hasil secara utuh dan bersamaan ke UI thread setelah semua proses selesai
+                final JsonObject finalMealData = mealData;
+                final NutritionInfo finalNutrition = nutrition;
+
+                mainHandler.post(() -> {
+                    // Tampilkan prediksi makanan
+                    view.showPrediction(currentResult);
+
+                    // Tampilkan resep jika ditemukan
+                    if (finalMealData != null) {
+                        view.showRecipe(finalMealData);
+                    }
+
+                    // Tampilkan kandungan gizi dari Gemini (atau placeholder jika gagal)
+                    if (finalNutrition != null) {
+                        view.showNutrition(finalNutrition);
+                    }
+
+                    // Sembunyikan layar loading paling akhir setelah semua siap
+                    view.hideLoading();
+                });
 
             } catch (Exception e) {
                 mainHandler.post(() -> view.showError("Analysis failed: " + e.getMessage()));

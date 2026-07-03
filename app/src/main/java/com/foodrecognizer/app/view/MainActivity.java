@@ -27,21 +27,17 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        // Apply smooth transition during recreation (e.g., theme toggling)
         overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
         
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // Setup Toolbar
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setOnMenuItemClickListener(this::onMenuItemClick);
 
-        // Setup Bottom Navigation
         bottomNav = findViewById(R.id.bottomNav);
         bottomNav.setOnItemSelectedListener(this::onNavItemSelected);
 
-        // Load default fragment (Home)
         if (savedInstanceState == null) {
             loadFragment(new HomeFragment());
         }
@@ -71,7 +67,6 @@ public class MainActivity extends AppCompatActivity {
         int itemId = item.getItemId();
 
         if (itemId == R.id.menu_weather) {
-            // Explicit Intent to WeatherFoodActivity
             Intent intent = new Intent(this, WeatherFoodActivity.class);
             startActivity(intent);
             return true;

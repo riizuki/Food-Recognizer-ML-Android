@@ -15,13 +15,11 @@ public class MealCategory {
         this.description = description;
     }
 
-    // Gett
     public String getId() { return id; }
     public String getName() { return name; }
     public String getThumbUrl() { return thumbUrl; }
     public String getDescription() { return description; }
 
-    // Setters
     public void setId(String id) { this.id = id; }
     public void setName(String name) { this.name = name; }
     public void setThumbUrl(String thumbUrl) { this.thumbUrl = thumbUrl; }

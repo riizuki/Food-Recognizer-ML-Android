@@ -56,7 +56,6 @@ public class ResultPresenter implements ResultContract.Presenter {
         new Thread(() -> {
             Handler mainHandler = new Handler(Looper.getMainLooper());
             try {
-                // Step 1: Inisialisasi klasifikasi gambar lokal
                 classifier.initialize(context);
 
                 Bitmap bitmap = BitmapFactory.decodeFile(imagePath);
@@ -67,7 +66,6 @@ public class ResultPresenter implements ResultContract.Presenter {
 
                 currentResult = classifier.classify(bitmap);
 
-                // Jika skor akurasi di bawah 50%, langsung tampilkan dan hentikan pencarian lebih lanjut
                 if (currentResult.getScore() < 0.50) {
                     mainHandler.post(() -> {
                         view.showPrediction(currentResult);
@@ -76,44 +74,35 @@ public class ResultPresenter implements ResultContract.Presenter {
                     return;
                 }
 
-                // Step 2: Cari resep di MealDB secara sinkron di background thread
                 JsonObject mealData = null;
                 try {
                     mealData = mealApiService.searchMeal(currentResult.getLabel());
                 } catch (Exception e) {
-                    // Gagal memuat resep secara diam-diam
                 }
 
-                // Step 3: Dapatkan estimasi gizi dari Gemini secara sinkron di background thread
                 String geminiKey = prefs.getGeminiApiKey();
                 NutritionInfo nutrition = null;
                 if (geminiKey != null && !geminiKey.isEmpty()) {
                     try {
                         nutrition = geminiService.getNutritionInfo(currentResult.getLabel(), geminiKey);
                     } catch (Exception e) {
-                        // Gagal memuat gizi secara diam-diam
                     }
                 }
 
-                // Tampilkan hasil secara utuh dan bersamaan ke UI thread setelah semua proses selesai
                 final JsonObject finalMealData = mealData;
                 final NutritionInfo finalNutrition = nutrition;
 
                 mainHandler.post(() -> {
-                    // Tampilkan prediksi makanan
                     view.showPrediction(currentResult);
 
-                    // Tampilkan resep jika ditemukan
                     if (finalMealData != null) {
                         view.showRecipe(finalMealData);
                     }
 
-                    // Tampilkan kandungan gizi dari Gemini (atau placeholder jika gagal)
                     if (finalNutrition != null) {
                         view.showNutrition(finalNutrition);
                     }
 
-                    // Sembunyikan layar loading paling akhir setelah semua siap
                     view.hideLoading();
                 });
 
@@ -189,7 +178,6 @@ public class ResultPresenter implements ResultContract.Presenter {
             return;
         }
 
-        // The View will handle the Intent.ACTION_SEND
         view.showMessage("SHARE:" + currentResult.getLabel() + " (" + currentResult.getScorePercentage() + ")");
     }
 

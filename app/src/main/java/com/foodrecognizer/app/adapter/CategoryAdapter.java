@@ -76,14 +76,12 @@ public class CategoryAdapter extends BaseAdapter {
 
         holder.tvName.setText(category.getName());
 
-        // Load category image with Glide
         Glide.with(context)
                 .load(category.getThumbUrl())
                 .centerCrop()
                 .placeholder(R.drawable.ic_food_placeholder)
                 .into(holder.ivImage);
 
-        // Event handling - Click listener
         convertView.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onCategoryClicked(category);

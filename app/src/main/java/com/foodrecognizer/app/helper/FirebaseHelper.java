@@ -30,14 +30,11 @@ public class FirebaseHelper {
         this.auth = FirebaseAuth.getInstance();
         this.database = FirebaseDatabase.getInstance();
         
-        // Log database URL untuk mempermudah pengecekan koneksi
         android.util.Log.d("FirebaseHelper", "Database URL yang digunakan: " + this.database.getReference().toString());
         
         try {
-            // Mengaktifkan penyimpanan lokal (offline capability)
             this.database.setPersistenceEnabled(true);
         } catch (Exception e) {
-            // Pengaturan persistensi harus dilakukan sebelum referensi database dibuat.
         }
     }
 

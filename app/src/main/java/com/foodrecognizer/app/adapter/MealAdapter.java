@@ -76,14 +76,12 @@ public class MealAdapter extends BaseAdapter {
 
         holder.tvName.setText(meal.getName());
 
-        // Load image with Glide
         Glide.with(context)
                 .load(meal.getThumbUrl())
                 .centerCrop()
                 .placeholder(R.drawable.ic_food_placeholder)
                 .into(holder.ivImage);
 
-        // Click listener
         convertView.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onMealClicked(meal);

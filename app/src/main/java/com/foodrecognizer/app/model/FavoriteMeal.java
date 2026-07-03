@@ -15,7 +15,6 @@ public class FavoriteMeal {
     private long addedAtTime;
 
     public FavoriteMeal() {
-        // Required for Firebase deserialization
     }
 
     public FavoriteMeal(String id, String foodName, String imageUrl, String category, String recipe) {

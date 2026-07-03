@@ -28,7 +28,6 @@ public class RegisterActivity extends AppCompatActivity {
 
         firebaseHelper = FirebaseHelper.getInstance();
 
-        // Initialize views
         etName = findViewById(R.id.etName);
         etEmail = findViewById(R.id.etEmail);
         etPassword = findViewById(R.id.etPassword);
@@ -41,13 +40,11 @@ public class RegisterActivity extends AppCompatActivity {
         MaterialButton btnRegister = findViewById(R.id.btnRegister);
         MaterialButton btnGoLogin = findViewById(R.id.btnGoLogin);
 
-        // Event Handling
         btnRegister.setOnClickListener(v -> performRegister());
         btnGoLogin.setOnClickListener(v -> finish()); // Go back to Login
     }
 
     private void performRegister() {
-        // Reset errors
         tilName.setError(null);
         tilEmail.setError(null);
         tilPassword.setError(null);
@@ -58,7 +55,6 @@ public class RegisterActivity extends AppCompatActivity {
         String password = etPassword.getText() != null ? etPassword.getText().toString().trim() : "";
         String confirmPassword = etConfirmPassword.getText() != null ? etConfirmPassword.getText().toString().trim() : "";
 
-        // Validation
         if (name.isEmpty()) {
             tilName.setError("Name is required");
             return;
@@ -84,16 +80,13 @@ public class RegisterActivity extends AppCompatActivity {
             return;
         }
 
-        // Register user via Firebase Auth
         firebaseHelper.getAuth().createUserWithEmailAndPassword(email, password)
                 .addOnCompleteListener(this, task -> {
                     if (task.isSuccessful() && task.getResult().getUser() != null) {
                         String uid = task.getResult().getUser().getUid();
-                        // Save display name to Realtime Database
                         firebaseHelper.saveUserName(uid, name)
                                 .addOnCompleteListener(dbTask -> {
                                     Toast.makeText(RegisterActivity.this, "Registration successful! Please login.", Toast.LENGTH_SHORT).show();
-                                    // Log out immediately so user must log in
                                     firebaseHelper.getAuth().signOut();
                                     finish();
                                 });

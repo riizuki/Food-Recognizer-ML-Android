@@ -43,7 +43,6 @@ public class HistoryPresenter implements HistoryContract.Presenter {
                         historyList.add(history);
                     }
                 }
-                // Order by newest scan first
                 Collections.reverse(historyList);
                 cachedHistory = historyList;
 

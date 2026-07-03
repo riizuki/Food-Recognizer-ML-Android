@@ -38,7 +38,6 @@ public class ExploreFragment extends Fragment implements ExploreContract.View {
     private ProgressBar pbExplore;
 
     public ExploreFragment() {
-        // Required empty public constructor
     }
 
     @Override
@@ -50,11 +49,9 @@ public class ExploreFragment extends Fragment implements ExploreContract.View {
         pbExplore = view.findViewById(R.id.pbExplore);
         EditText etSearch = view.findViewById(R.id.etSearch);
 
-        // Setup Adapter
         adapter = new CategoryAdapter(getContext(), new ArrayList<>());
         gvCategories.setAdapter(adapter);
 
-        // Click handler
         adapter.setOnCategoryClickListener(category -> {
             if (getActivity() != null) {
                 Intent intent = new Intent(getActivity(), CategoryMealsActivity.class);
@@ -63,10 +60,8 @@ public class ExploreFragment extends Fragment implements ExploreContract.View {
             }
         });
 
-        // Setup Presenter
         presenter = new ExplorePresenter(this);
 
-        // TextWatcher for search filter
         etSearch.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
@@ -80,13 +75,11 @@ public class ExploreFragment extends Fragment implements ExploreContract.View {
             public void afterTextChanged(Editable s) {}
         });
 
-        // Load categories
         presenter.loadCategories();
 
         return view;
     }
 
-    // =================== ExploreContract.View Implementation ===================
 
     @Override
     public void showCategories(List<MealCategory> categories) {

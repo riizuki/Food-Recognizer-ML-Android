@@ -87,7 +87,6 @@ public class HistoryAdapter extends BaseAdapter {
         holder.tvConfidence.setText(String.format("%.2f%%", history.getConfidence() * 100));
         holder.tvDate.setText(history.getCreatedAt());
 
-        // Show notes if available
         if (history.getNotes() != null && !history.getNotes().isEmpty()) {
             holder.tvNotes.setText(history.getNotes());
             holder.tvNotes.setVisibility(View.VISIBLE);
@@ -95,7 +94,6 @@ public class HistoryAdapter extends BaseAdapter {
             holder.tvNotes.setVisibility(View.GONE);
         }
 
-        // Load image thumbnail
         if (history.getImagePath() != null && !history.getImagePath().isEmpty()) {
             File imgFile = new File(history.getImagePath());
             if (imgFile.exists()) {
@@ -107,14 +105,12 @@ public class HistoryAdapter extends BaseAdapter {
             }
         }
 
-        // Event Handling - Edit notes button
         holder.btnEdit.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onEditNotes(history);
             }
         });
 
-        // Event Handling - Delete button
         holder.btnDelete.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onDelete(history);

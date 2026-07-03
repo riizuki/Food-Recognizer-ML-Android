@@ -37,13 +37,11 @@ public class Classifier {
      * Initialize the classifier by loading model and labels from assets.
      */
     public void initialize(Context context) throws IOException {
-        // Load TFLite model
         MappedByteBuffer modelBuffer = loadModelFile(context);
         Interpreter.Options options = new Interpreter.Options();
         options.setNumThreads(4);
         interpreter = new Interpreter(modelBuffer, options);
 
-        // Load labels
         labels = loadLabels(context);
         isInitialized = true;
     }
@@ -58,23 +56,17 @@ public class Classifier {
             throw new IllegalStateException("Classifier not initialized. Call initialize() first.");
         }
 
-        // Resize image to 224x224
         Bitmap resizedBitmap = Bitmap.createScaledBitmap(bitmap, INPUT_SIZE, INPUT_SIZE, true);
 
-        // Convert bitmap to ByteBuffer (uint8 format for quantized model)
         ByteBuffer inputBuffer = convertBitmapToByteBuffer(resizedBitmap);
 
-        // Output array - byte values (0-255) for quantized model (UINT8)
         byte[][] output = new byte[1][labels.size()];
 
-        // Run inference
         interpreter.run(inputBuffer, output);
 
-        // Find the class with highest score
         int maxIndex = -1;
         double maxScore = -1;
         for (int i = 0; i < output[0].length; i++) {
-            // Convert signed byte to unsigned int (0-255)
             int value = output[0][i] & 0xFF;
             double score = value / 255.0; // Convert to 0.0-1.0 range
             if (score > maxScore) {
@@ -133,7 +125,6 @@ public class Classifier {
         bitmap.getPixels(pixels, 0, INPUT_SIZE, 0, 0, INPUT_SIZE, INPUT_SIZE);
 
         for (int pixel : pixels) {
-            // Extract RGB values (0-255) directly
             byteBuffer.put((byte) ((pixel >> 16) & 0xFF)); // Red
             byteBuffer.put((byte) ((pixel >> 8) & 0xFF));  // Green
             byteBuffer.put((byte) (pixel & 0xFF));          // Blue

@@ -23,14 +23,12 @@ public class NutritionInfo {
         this.protein = protein;
     }
 
-    // Getters
     public String getCalories() { return calories; }
     public String getCarbs() { return carbs; }
     public String getFat() { return fat; }
     public String getFiber() { return fiber; }
     public String getProtein() { return protein; }
 
-    // Setters
     public void setCalories(String calories) { this.calories = calories; }
     public void setCarbs(String carbs) { this.carbs = carbs; }
     public void setFat(String fat) { this.fat = fat; }

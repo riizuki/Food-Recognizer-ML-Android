@@ -45,11 +45,9 @@ public class FavoritesActivity extends AppCompatActivity {
         firebaseHelper = FirebaseHelper.getInstance();
         favoriteMealsList = new ArrayList<>();
 
-        // Setup Toolbar
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setNavigationOnClickListener(v -> finish());
 
-        // Initialize UI components
         gvFavorites = findViewById(R.id.gvFavorites);
         tvEmptyFavorites = findViewById(R.id.tvEmptyFavorites);
         pbLoading = findViewById(R.id.pbLoading);
@@ -57,9 +55,7 @@ public class FavoritesActivity extends AppCompatActivity {
         adapter = new MealAdapter(this, new ArrayList<>());
         gvFavorites.setAdapter(adapter);
 
-        // Click a favorite item to show details
         adapter.setOnMealClickListener(meal -> {
-            // Find corresponding FavoriteMeal item to extract stored recipe
             for (FavoriteMeal fav : favoriteMealsList) {
                 if (fav.getId().equals(meal.getId())) {
                     showRecipeDialog(fav);
@@ -68,7 +64,6 @@ public class FavoritesActivity extends AppCompatActivity {
             }
         });
 
-        // Load data from Firebase
         loadFavorites();
     }
 
@@ -88,7 +83,6 @@ public class FavoritesActivity extends AppCompatActivity {
                     FavoriteMeal fav = child.getValue(FavoriteMeal.class);
                     if (fav != null) {
                         favoriteMealsList.add(fav);
-                        // Map FavoriteMeal to Meal to reuse MealAdapter
                         mealsList.add(new Meal(fav.getId(), fav.getFoodName(), fav.getImageUrl()));
                     }
                 }

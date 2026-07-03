@@ -45,12 +45,10 @@ public class CategoryMealsActivity extends AppCompatActivity {
             categoryName = "Beef";
         }
 
-        // Setup Toolbar
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setTitle(categoryName);
         toolbar.setNavigationOnClickListener(v -> finish());
 
-        // Initialize UI components
         gvMeals = findViewById(R.id.gvMeals);
         pbLoading = findViewById(R.id.pbLoading);
 
@@ -58,7 +56,6 @@ public class CategoryMealsActivity extends AppCompatActivity {
         adapter = new MealAdapter(this, new ArrayList<>());
         gvMeals.setAdapter(adapter);
 
-        // Klik makanan untuk membuka halaman detail resep (bukan popup)
         adapter.setOnMealClickListener(meal -> {
             Intent intent = new Intent(this, MealDetailActivity.class);
             intent.putExtra(MealDetailActivity.EXTRA_MEAL_NAME, meal.getName());
@@ -66,7 +63,6 @@ public class CategoryMealsActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
-        // Load category meals
         loadMeals(categoryName);
     }
 

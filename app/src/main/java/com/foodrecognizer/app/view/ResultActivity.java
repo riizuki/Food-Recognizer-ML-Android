@@ -40,7 +40,6 @@ public class ResultActivity extends AppCompatActivity implements ResultContract.
     private ResultPresenter presenter;
     private String imagePath;
 
-    // Views
     private FrameLayout loadingOverlay;
     private FrameLayout errorOverlay;
     private LinearLayout contentLayout;
@@ -58,40 +57,32 @@ public class ResultActivity extends AppCompatActivity implements ResultContract.
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_result);
 
-        // Setup toolbar with back navigation
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setNavigationOnClickListener(v -> finish());
 
-        // Initialize views
         initViews();
 
-        // Get image path from Intent extras
         imagePath = getIntent().getStringExtra(EXTRA_IMAGE_PATH);
         if (imagePath == null || imagePath.isEmpty()) {
             showError("No image provided");
             return;
         }
 
-        // Show image preview
         File imgFile = new File(imagePath);
         if (imgFile.exists()) {
             ivResultImage.setImageBitmap(BitmapFactory.decodeFile(imagePath));
         }
 
-        // Restore state if activity was recreated (Activity Lifecycle)
         if (savedInstanceState != null) {
             currentLabel = savedInstanceState.getString("currentLabel", "");
         }
 
-        // Initialize presenter and start analysis
         presenter = new ResultPresenter(this, this);
         presenter.analyzeImage(imagePath);
 
-        // Setup action button click handlers
         setupButtons();
     }
 
-    // Activity Lifecycle - Save state on rotation
     @Override
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
@@ -133,7 +124,6 @@ public class ResultActivity extends AppCompatActivity implements ResultContract.
         btnSaveHistory.setOnClickListener(v -> presenter.saveToHistory(imagePath));
         btnAddFavorite.setOnClickListener(v -> presenter.addToFavorites());
 
-        // Implicit Intent - Share result
         btnShare.setOnClickListener(v -> {
             Intent shareIntent = new Intent(Intent.ACTION_SEND);
             shareIntent.setType("text/plain");
@@ -142,7 +132,6 @@ public class ResultActivity extends AppCompatActivity implements ResultContract.
             startActivity(Intent.createChooser(shareIntent, "Share via"));
         });
 
-        // Implicit Intent - Watch YouTube video
         btnWatchVideo.setOnClickListener(v -> {
             String searchQuery = currentLabel + " recipe";
             Intent youtubeIntent = new Intent(Intent.ACTION_VIEW,
@@ -151,7 +140,6 @@ public class ResultActivity extends AppCompatActivity implements ResultContract.
         });
     }
 
-    // =================== ResultContract.View Implementation ===================
 
     @Override
     public void showLoading() {
@@ -177,7 +165,6 @@ public class ResultActivity extends AppCompatActivity implements ResultContract.
         tvFoodName.setText(result.getLabel());
         tvConfidence.setText(result.getScorePercentage());
 
-        // Color confidence based on score
         if (result.getScore() > 0.7) {
             tvConfidence.setTextColor(getColor(R.color.confidence_high));
         } else if (result.getScore() > 0.4) {
@@ -228,14 +215,12 @@ public class ResultActivity extends AppCompatActivity implements ResultContract.
             tvRecipeName.setText(mealData.get("strMeal").getAsString());
         }
 
-        // Load recipe image
         if (mealData.has("strMealThumb") && !mealData.get("strMealThumb").isJsonNull()) {
             String thumbUrl = mealData.get("strMealThumb").getAsString();
             ivRecipeImage.setVisibility(View.VISIBLE);
             Glide.with(this).load(thumbUrl).centerCrop().into(ivRecipeImage);
         }
 
-        // Show ingredients
         List<String> ingredients = MealApiService.extractIngredients(mealData);
         ingredientsContainer.removeAllViews();
         for (String ingredient : ingredients) {
@@ -245,7 +230,6 @@ public class ResultActivity extends AppCompatActivity implements ResultContract.
             ingredientsContainer.addView(tv);
         }
 
-        // Show instructions
         if (mealData.has("strInstructions") && !mealData.get("strInstructions").isJsonNull()) {
             tvInstructions.setText(mealData.get("strInstructions").getAsString());
         }
@@ -254,7 +238,6 @@ public class ResultActivity extends AppCompatActivity implements ResultContract.
     @Override
     public void showMessage(String message) {
         if (message.startsWith("SHARE:")) {
-            // Already handled by button click
             return;
         }
         Toast.makeText(this, message, Toast.LENGTH_SHORT).show();

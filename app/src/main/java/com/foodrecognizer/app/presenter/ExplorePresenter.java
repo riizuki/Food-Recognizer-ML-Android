@@ -28,7 +28,6 @@ public class ExplorePresenter implements ExploreContract.Presenter {
         new Thread(() -> {
             try {
                 List<MealCategory> categories = mealApiService.getCategories();
-                // Post to main thread
                 android.os.Handler handler = new android.os.Handler(android.os.Looper.getMainLooper());
                 handler.post(() -> {
                     view.hideLoading();

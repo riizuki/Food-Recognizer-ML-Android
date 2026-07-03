@@ -56,14 +56,12 @@ public class MealDetailActivity extends AppCompatActivity {
             return;
         }
 
-        // Setup Toolbar
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setNavigationOnClickListener(v -> finish());
 
         CollapsingToolbarLayout collapsingToolbar = findViewById(R.id.collapsingToolbar);
         collapsingToolbar.setTitle(mealName);
 
-        // Setup gambar header
         ImageView ivMealImage = findViewById(R.id.ivMealImage);
         if (mealThumb != null && !mealThumb.isEmpty()) {
             Glide.with(this)
@@ -73,7 +71,6 @@ public class MealDetailActivity extends AppCompatActivity {
                     .into(ivMealImage);
         }
 
-        // Initialize views
         layoutLoading = findViewById(R.id.layoutLoading);
         layoutContent = findViewById(R.id.layoutContent);
         tvIngredients = findViewById(R.id.tvIngredients);
@@ -82,7 +79,6 @@ public class MealDetailActivity extends AppCompatActivity {
 
         mealApiService = new MealApiService();
 
-        // Buka link YouTube saat tombol ditekan
         btnWatchVideo.setOnClickListener(v -> {
             if (youtubeUrl != null && !youtubeUrl.isEmpty()) {
                 Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(youtubeUrl));
@@ -90,7 +86,6 @@ public class MealDetailActivity extends AppCompatActivity {
             }
         });
 
-        // Muat detail resep dari API
         fetchRecipeDetail(mealName);
     }
 
@@ -131,17 +126,14 @@ public class MealDetailActivity extends AppCompatActivity {
         layoutLoading.setVisibility(View.GONE);
         layoutContent.setVisibility(View.VISIBLE);
 
-        // Tampilkan daftar bahan
         StringBuilder sbIngredients = new StringBuilder();
         for (String ingredient : ingredients) {
             sbIngredients.append(ingredient).append("\n");
         }
         tvIngredients.setText(sbIngredients.toString().trim());
 
-        // Tampilkan langkah memasak
         tvInstructions.setText(instructions);
 
-        // Tampilkan tombol video jika tersedia
         this.youtubeUrl = videoUrl;
         if (videoUrl != null && !videoUrl.isEmpty()) {
             btnWatchVideo.setVisibility(View.VISIBLE);

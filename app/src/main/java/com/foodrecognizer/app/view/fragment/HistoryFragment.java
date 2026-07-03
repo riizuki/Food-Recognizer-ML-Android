@@ -38,7 +38,6 @@ public class HistoryFragment extends Fragment implements HistoryContract.View {
     private LinearLayout emptyState;
 
     public HistoryFragment() {
-        // Required empty public constructor
     }
 
     @Override
@@ -46,19 +45,16 @@ public class HistoryFragment extends Fragment implements HistoryContract.View {
                              Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_history, container, false);
 
-        // Initialize views
         lvHistory = view.findViewById(R.id.lvHistory);
         emptyState = view.findViewById(R.id.emptyState);
         EditText etSearch = view.findViewById(R.id.etSearch);
 
-        // Setup adapter
         adapter = new HistoryAdapter(getContext(), new ArrayList<>());
         lvHistory.setAdapter(adapter);
 
         AppPreferences prefs = AppPreferences.getInstance(getContext());
         presenter = new HistoryPresenter(this, prefs);
 
-        // Set adapter action listeners
         adapter.setOnHistoryActionListener(new HistoryAdapter.OnHistoryActionListener() {
             @Override
             public void onEditNotes(ScanHistory history) {
@@ -71,7 +67,6 @@ public class HistoryFragment extends Fragment implements HistoryContract.View {
             }
         });
 
-        // Search text watcher
         etSearch.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
@@ -85,7 +80,6 @@ public class HistoryFragment extends Fragment implements HistoryContract.View {
             public void afterTextChanged(Editable s) {}
         });
 
-        // Load data
         presenter.loadHistory();
 
         return view;
@@ -121,7 +115,6 @@ public class HistoryFragment extends Fragment implements HistoryContract.View {
                 .show();
     }
 
-    // =================== HistoryContract.View Implementation ===================
 
     @Override
     public void showHistory(List<ScanHistory> historyList) {

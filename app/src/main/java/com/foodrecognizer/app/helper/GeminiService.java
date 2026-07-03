@@ -20,7 +20,6 @@ import okhttp3.Response;
  */
 public class GeminiService {
 
-    // Updated to use gemini-2.5-flash which is supported by the user's API Key
     private static final String BASE_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
     private static final MediaType JSON = MediaType.get("application/json; charset=utf-8");
 
@@ -39,7 +38,6 @@ public class GeminiService {
      */
     public NutritionInfo getNutritionInfo(String foodName, String apiKey) throws IOException {
         android.util.Log.d("GeminiAPI", "Incoming API Key: " + (apiKey != null ? apiKey.substring(0, Math.min(5, apiKey.length())) + "..." : "null") + " (Length: " + (apiKey != null ? apiKey.length() : 0) + ")");
-        // Try Gemini API
         try {
             String systemInstruction = "Kamu adalah asisten gizi yang mengidentifikasi kandungan gizi makanan. "
                     + "Berikan estimasi kandungan gizi per 100g. "
@@ -82,7 +80,6 @@ public class GeminiService {
             android.util.Log.e("GeminiAPI", "Exception: " + e.getMessage());
         }
 
-        // Return placeholder values if API fails
         return getPlaceholderInfo();
     }
 
@@ -117,10 +114,8 @@ public class GeminiService {
 
             android.util.Log.d("GeminiText", "Parsed text: " + text);
 
-            // Remove markdown code blocks if present
             text = text.replaceAll("```json", "").replaceAll("```", "").trim();
 
-            // Find JSON object boundaries
             int jsonStart = text.indexOf('{');
             int jsonEnd = text.lastIndexOf('}') + 1;
 

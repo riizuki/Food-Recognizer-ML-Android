@@ -22,7 +22,6 @@ public class User {
         this.password = password;
     }
 
-    // Getters
     public int getId() {
         return id;
     }
@@ -39,7 +38,6 @@ public class User {
         return password;
     }
 
-    // Setters
     public void setId(int id) {
         this.id = id;
     }

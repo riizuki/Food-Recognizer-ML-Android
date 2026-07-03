@@ -76,7 +76,6 @@ public class LocationHelper {
                     if (location != null) {
                         listener.onLocationReceived(location);
                     } else {
-                        // If last location is null, request a fresh location
                         requestFreshLocation(listener);
                     }
                 })

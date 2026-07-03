@@ -37,9 +37,6 @@ public class AppPreferences {
         prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
         editor = prefs.edit();
     }
-
-    // ===================== LOGIN STATE =====================
-
     public void setLoggedIn(boolean loggedIn) {
         editor.putBoolean(KEY_IS_LOGGED_IN, loggedIn);
         editor.apply();
@@ -87,7 +84,6 @@ public class AppPreferences {
         editor.apply();
     }
 
-    // ===================== SETTINGS =====================
 
     public void setDarkMode(boolean enabled) {
         editor.putBoolean(KEY_DARK_MODE, enabled);
@@ -116,7 +112,6 @@ public class AppPreferences {
         return prefs.getString(KEY_LANGUAGE, "en");
     }
 
-    // ===================== API KEYS =====================
 
     public void setGeminiApiKey(String apiKey) {
         editor.putString(KEY_GEMINI_API_KEY, apiKey);

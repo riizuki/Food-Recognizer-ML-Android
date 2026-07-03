@@ -14,7 +14,6 @@ public class ScanHistory {
     private String createdAt;
 
     public ScanHistory() {
-        // Required for Firebase deserialization
     }
 
     public ScanHistory(String userEmail, String foodName, double confidence, String imagePath) {
@@ -25,7 +24,6 @@ public class ScanHistory {
         this.notes = "";
     }
 
-    // Getters
     public String getId() { return id; }
     public String getUserEmail() { return userEmail; }
     public String getFoodName() { return foodName; }
@@ -34,7 +32,6 @@ public class ScanHistory {
     public String getNotes() { return notes; }
     public String getCreatedAt() { return createdAt; }
 
-    // Setters
     public void setId(String id) { this.id = id; }
     public void setUserEmail(String userEmail) { this.userEmail = userEmail; }
     public void setFoodName(String foodName) { this.foodName = foodName; }

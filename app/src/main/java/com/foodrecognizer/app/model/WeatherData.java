@@ -17,7 +17,6 @@ public class WeatherData {
         this.iconCode = iconCode;
     }
 
-    // Getters
     public String getCityName() { return cityName; }
     public double getTemperature() { return temperature; }
     public String getDescription() { return description; }
@@ -41,7 +40,6 @@ public class WeatherData {
         return temperature < 20;
     }
 
-    // Setters
     public void setCityName(String cityName) { this.cityName = cityName; }
     public void setTemperature(double temperature) { this.temperature = temperature; }
     public void setDescription(String description) { this.description = description; }

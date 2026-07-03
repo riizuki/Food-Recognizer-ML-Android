@@ -38,7 +38,6 @@ public class LoginActivity extends AppCompatActivity {
         firebaseHelper = FirebaseHelper.getInstance();
         prefs = AppPreferences.getInstance(this);
 
-        // Initialize views
         etEmail = findViewById(R.id.etEmail);
         etPassword = findViewById(R.id.etPassword);
         tilEmail = findViewById(R.id.tilEmail);
@@ -47,17 +46,14 @@ public class LoginActivity extends AppCompatActivity {
         MaterialButton btnLogin = findViewById(R.id.btnLogin);
         MaterialButton btnGoRegister = findViewById(R.id.btnGoRegister);
 
-        // Pre-fill email if remembered
         String savedEmail = prefs.getUserEmail();
         if (!savedEmail.isEmpty()) {
             etEmail.setText(savedEmail);
             cbRememberMe.setChecked(true);
         }
 
-        // Event Handling - Login button click
         btnLogin.setOnClickListener(v -> performLogin());
 
-        // Event Handling - Register button click (Intent)
         btnGoRegister.setOnClickListener(v -> {
             Intent intent = new Intent(LoginActivity.this, RegisterActivity.class);
             startActivity(intent);
@@ -80,12 +76,10 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-        // Coba autentikasi ke Firebase terlebih dahulu
         firebaseHelper.getAuth().signInWithEmailAndPassword(email, password)
                 .addOnCompleteListener(this, task -> {
                     if (task.isSuccessful() && task.getResult().getUser() != null) {
                         String uid = task.getResult().getUser().getUid();
-                        // Ambil nama dari database
                         firebaseHelper.getUserName(uid, new ValueEventListener() {
                             @Override
                             public void onDataChange(@NonNull DataSnapshot snapshot) {
@@ -114,7 +108,6 @@ public class LoginActivity extends AppCompatActivity {
                             }
                         });
                     } else {
-                        // Jika gagal koneksi/konfigurasi, dan merupakan akun demo, lakukan bypass offline
                         if (email.equalsIgnoreCase("admin@gmail.com") && password.equals("admin123")) {
                             if (cbRememberMe.isChecked()) {
                                 prefs.saveLoginSession(email, "Admin Demo");
